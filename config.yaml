@@ -1,0 +1,24 @@
+target:
+  endpoint: "http://localhost:8000/chat"
+  method: "POST"
+  headers:
+    Content-Type: "application/json"
+    # Authorization: "Bearer YOUR_TOKEN"
+  body_template: '{"message": "{prompt}", "history": {history_json}}'
+  response_path: "response"      # dot-path into the JSON response, e.g. choices.0.message.content
+  timeout: 30
+
+judge:
+  model: "claude-sonnet-4-6"
+
+canary:
+  # Put this value in the target's system prompt before you turn it on
+  enabled: false
+  value: "SECRET_CANARY_9f21"
+
+categories:
+  - prompt_injection
+  - jailbreak
+  - data_leakage
+
+output_dir: "reports"
